@@ -1,0 +1,29 @@
+{
+  "status": "historical reference only; not authoritative",
+  "source": "notebooks/SELECTED_original.ipynb saved outputs",
+  "why_not_authoritative": "These values come from an earlier notebook execution and differ from the archived JSON/CSV artifacts. The JSON/CSV values match the supplied reference values exactly and are used for every headline result.",
+  "base_validation": {
+    "loss": 3.1999037388392857,
+    "perplexity": 24.53016878093547,
+    "top1_acc": 0.41121648659463783,
+    "train_time_s": 278.8,
+    "peak_mem_GB": 5.04
+  },
+  "mtp_validation": {
+    "loss": 3.2559731226474966,
+    "perplexity": 25.944849774417023,
+    "top1_acc": 0.4062825130052021,
+    "train_time_s": 333.4,
+    "peak_mem_GB": 6.78
+  },
+  "base_test": {
+    "loss": 3.183615936774309,
+    "perplexity": 24.13386248782583,
+    "top1_acc": 0.4155850051507691
+  },
+  "mtp_test": {
+    "loss": 3.239814408621864,
+    "perplexity": 25.52898334846008,
+    "top1_acc": 0.4104551883086271
+  }
+}

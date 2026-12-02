@@ -1,0 +1,48 @@
+{
+  "loader": "torch.load(map_location='cpu', weights_only=True)",
+  "base_ntp": {
+    "file": "base_ntp.pt",
+    "size_bytes": 497815217,
+    "sha256": "0da713c727a6fda6694dfce2fdf7ffdf678694e28a3627dc1cc4e3544f74c686",
+    "container": "OrderedDict",
+    "num_tensors": 149,
+    "total_state_dict_numel": 163037184,
+    "unique_parameters": 124439808,
+    "dtypes": ["torch.float32"],
+    "key_prefixes": ["transformer.*", "lm_head.*"],
+    "extra_head_keys": [],
+    "nan_tensors": [],
+    "inf_tensors": [],
+    "wte_lm_head_equal": true
+  },
+  "standard_mtp": {
+    "file": "standard_mtp.pt",
+    "size_bytes": 500177951,
+    "sha256": "c14906615674880e1322bd748cd6e80157069f6037c79b004e1f82143f0e7ef0",
+    "container": "OrderedDict",
+    "num_tensors": 151,
+    "total_state_dict_numel": 163627776,
+    "unique_parameters": 125030400,
+    "dtypes": ["torch.float32"],
+    "key_prefixes": ["backbone.*", "lm_head.*", "extra.0.*"],
+    "extra_head_keys": ["extra.0.fc.weight", "extra.0.fc.bias"],
+    "extra_head_shapes": {"extra.0.fc.weight": [768, 768], "extra.0.fc.bias": [768]},
+    "extra_fc_weight_abs_sum": 3110.15625,
+    "extra_fc_bias_abs_sum": 3.890810966491699,
+    "nan_tensors": [],
+    "inf_tensors": [],
+    "wte_lm_head_equal": true
+  },
+  "shared_key_comparison": {
+    "normalization": "base transformer.* renamed to backbone.*",
+    "shared_keys": 149,
+    "identical_shared_keys": 0,
+    "different_shared_keys": 149,
+    "shape_mismatches": [],
+    "max_abs_difference": 0.05260157957673073,
+    "base_only_after_normalization": [],
+    "mtp_only": ["extra.0.fc.bias", "extra.0.fc.weight"],
+    "interpretation": "The shared weights differ, consistent with two independent fine-tuning runs from the same pretrained initialisation rather than one checkpoint continuing the other."
+  },
+  "result": "PASS: both checkpoints load safely and pass structural, finiteness, tieing, and auxiliary-head checks"
+}

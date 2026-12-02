@@ -1,0 +1,32 @@
+# Base next-token prediction (NTP) baseline.
+# Values match the final notebook configuration (cell 4).
+experiment: base_ntp
+seed: 42
+
+model:
+  name: gpt2
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  splits: [train, validation, test]
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  log_every: 100
+
+evaluation:
+  batch_size: 8
+
+output:
+  checkpoint: checkpoints/base_ntp.pt
+  results: results/base_results.json
+  test_results: results/base_test_results.json

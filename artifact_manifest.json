@@ -1,0 +1,376 @@
+{
+  "generated_at_utc": "2026-12-02T03:27:43+00:00",
+  "generated_by": "scripts/build_manifest.py",
+  "repository": "https://github.com/HamdySameh55/MTP-Research",
+  "phase": "AIE417 MTP Phase 1",
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 157,
+      "sha256": "e72da9e6d504f9c857d1e5dee1c59c3d96cd4f42416a9417908cb8963c1c11f2"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 636,
+      "sha256": "13b9a59cd4ff713d5ced2d923d4b46141445864ca7fe3ff642e5c23466f259f6"
+    },
+    {
+      "path": "checkpoints/README.md",
+      "size_bytes": 2701,
+      "sha256": "5d3ad29f3a9d3fbbc22430c6d248cfc94600181c22850bb3cb4ae6f3e8f13ae7"
+    },
+    {
+      "path": "configs/archived_reference.yaml",
+      "size_bytes": 1395,
+      "sha256": "75f463a41e55909d4ef7f4ea71e114ea380ebba9e814ba038d894ea158bfd8f7"
+    },
+    {
+      "path": "configs/base_ntp.yaml",
+      "size_bytes": 607,
+      "sha256": "061657487dc9290f4c05bd72c48b70ad5e62e4b2a8fda8ca64a61be5de5687fe"
+    },
+    {
+      "path": "configs/evaluation.yaml",
+      "size_bytes": 147,
+      "sha256": "e6de24ef1cc21c9d7798feecf69439b5f762fad997e7a894d3883e55db48dcc7"
+    },
+    {
+      "path": "configs/standard_mtp.yaml",
+      "size_bytes": 718,
+      "sha256": "62363482ac6eb544763dbaca625815a03d314d8928c7b85f0b3f4564b5ee82dd"
+    },
+    {
+      "path": "data/__init__.py",
+      "size_bytes": 480,
+      "sha256": "6e13d027c835a48f82b12d0c753c606f39d67a2ffa40175b884e8de64c456dc6"
+    },
+    {
+      "path": "data/README.md",
+      "size_bytes": 1853,
+      "sha256": "8eaadd1c94a1a22103de94b4c6782289088e9b0a7baa7628428852e87880b87b"
+    },
+    {
+      "path": "data/wikitext.py",
+      "size_bytes": 3096,
+      "sha256": "53310644c4b49d8cb9740b410f8126791cfda6048539522c25a0202c257a231d"
+    },
+    {
+      "path": "docs/architecture.md",
+      "size_bytes": 6270,
+      "sha256": "fc3f5634e26475074e5bfd04d8be5a8f8fd59b5cec1e451eec4720028f8ffd77"
+    },
+    {
+      "path": "docs/evaluation.md",
+      "size_bytes": 4107,
+      "sha256": "1bec3edbacbb24f61c5eef2ef4b114261387e7e84f4f15e40450001c445edf74"
+    },
+    {
+      "path": "docs/phase2_proposal.md",
+      "size_bytes": 10056,
+      "sha256": "7b3eb2e28ffd132cc12d52145abb63f00916fff89a6fab099993c5f9d47abe12"
+    },
+    {
+      "path": "docs/training.md",
+      "size_bytes": 4786,
+      "sha256": "b30bc2928c07ccaf071c28d02c5cdd10ca5fc1988b6a77360b02dc47eaa1c532"
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "size_bytes": 317,
+      "sha256": "d16b7fe19eec6192a22382793c6db3a12957f9f05614f14605729ae55c462fe4"
+    },
+    {
+      "path": "evaluation/evaluate_checkpoints.py",
+      "size_bytes": 3552,
+      "sha256": "b9d4abc6df14c823cc221a4339457fbb5c1ad6db71f9c33e656623c2e70786e9"
+    },
+    {
+      "path": "evaluation/gradient_diagnostics.py",
+      "size_bytes": 4832,
+      "sha256": "264e34a32cfd6ea3a5440326d1492a4fad05fc03fb7a56e514985802e87d7d32"
+    },
+    {
+      "path": "evaluation/metrics.py",
+      "size_bytes": 5512,
+      "sha256": "2ce52087e23b3c0b190098658eaefd357466cafa608c955ff02a7e03a99c4b10"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1377,
+      "sha256": "903adb5a375198f6b98208a65a903c2dd052b19eaee29eb9f0d1a9fb548c0cd9"
+    },
+    {
+      "path": "models/__init__.py",
+      "size_bytes": 515,
+      "sha256": "e8e448387f234b32d3607713f07ef6b82a66223ce8b7467c552f8f5cf9447570"
+    },
+    {
+      "path": "models/base_ntp.py",
+      "size_bytes": 2949,
+      "sha256": "c73bb0ff097cc47d520f223b33974d6008bc9208495cca8e78b432c91632a71a"
+    },
+    {
+      "path": "models/mtp_model.py",
+      "size_bytes": 3878,
+      "sha256": "0a78b1afac79281e3200f2a2403d04abbb892ba87905441a1fb4e3825a1d56e2"
+    },
+    {
+      "path": "models/objectives.py",
+      "size_bytes": 4891,
+      "sha256": "fe809b1c805528f0250b9c85bcd542f2e7b9a0556d44f7bf3bd6e7b7688c1d8e"
+    },
+    {
+      "path": "notebooks/SELECTED_original.ipynb",
+      "size_bytes": 314726,
+      "sha256": "8419f10e4af6a23e6f151680fb5ceb966b8f44a5af864b0a08e93c450a079fa7"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 1209,
+      "sha256": "e3bd865477b734723d2f70568e0fba53e33b49271a908d6f95c6b0390f3b4def"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 9220,
+      "sha256": "7d5436dbd662857f13a61e8d55ff4715f6b48f7c035fcad5c2dfd7a3abb4ecd2"
+    },
+    {
+      "path": "reports/audit/archive_integrity.json",
+      "size_bytes": 1411,
+      "sha256": "fc144c346c7b02105e5589c90aa0fdd56c150225da3792f58e74ed3ea743401c"
+    },
+    {
+      "path": "reports/audit/checkpoint_integrity.json",
+      "size_bytes": 1930,
+      "sha256": "932babad79d5a762f4cee3c2e9650954fe57e0623ec5a415f2e6e72e8e0b87ee"
+    },
+    {
+      "path": "reports/audit/notebook_structure.json",
+      "size_bytes": 737,
+      "sha256": "a3cbfa183a2649dbc06c0fec118bd6c9f6ac9a08d5122f7227475db82e8ba677"
+    },
+    {
+      "path": "reports/audit/source_hashes.json",
+      "size_bytes": 1645,
+      "sha256": "919130defd1a3fd2976b4f2769e1aeeb6d819b0d0c4e7656736787bf9c9892f2"
+    },
+    {
+      "path": "reports/Experimental_Results.md",
+      "size_bytes": 6738,
+      "sha256": "d695c12d33189bcc4e2f276f54fc55387bca509c1a3650912995c3e69f565c27"
+    },
+    {
+      "path": "reports/figures/accuracy_comparison.png",
+      "size_bytes": 40028,
+      "sha256": "1b83f1b25562ebae8b1a31c70ac3e1f15cfa3f73df5dd4e451fe0b898dc6aa75"
+    },
+    {
+      "path": "reports/figures/efficiency_comparison.png",
+      "size_bytes": 57397,
+      "sha256": "d2a7585667a0e2b827f7f84308e896563dd0e029a9ff0fbdd23f762ce0da6e3b"
+    },
+    {
+      "path": "reports/figures/gradient_alignment.png",
+      "size_bytes": 68404,
+      "sha256": "348971c1a4673665e006da25a7fb51c0836c093ae39b481670894c9976a49457"
+    },
+    {
+      "path": "reports/figures/paper_quality_panel.png",
+      "size_bytes": 85174,
+      "sha256": "00b5335146ca49c39b417f8178df13c855327f86f6dceeb3c17e6c8081e7cf0e"
+    },
+    {
+      "path": "reports/figures/quality_comparison.png",
+      "size_bytes": 92170,
+      "sha256": "82f2d280cf44259563ead58472c06931988cfe78c8dbe3bc8531fd6d9d31b9b3"
+    },
+    {
+      "path": "reports/Notebook_Audit.md",
+      "size_bytes": 11558,
+      "sha256": "5728777e6b69d80af43be0ee26b27eef46cc660bc9187eb38debf23498041393"
+    },
+    {
+      "path": "reports/paper/MTP_Phase1_Paper.html",
+      "size_bytes": 43043,
+      "sha256": "d6e243d7456ca2a33b4171e3435b0f088a8441453a0ef179b316cee0960a17a6"
+    },
+    {
+      "path": "reports/paper/MTP_Phase1_Paper.md",
+      "size_bytes": 32482,
+      "sha256": "cefc70c90e94e80f0af77387373a92bfbf754d440da20e42b9c9708b5ffa08c7"
+    },
+    {
+      "path": "reports/paper/MTP_Phase1_Paper.pdf",
+      "size_bytes": 725920,
+      "sha256": "33e51357e749471ad217619d5e21c5cfe15469694016a6e56416bec77521f815"
+    },
+    {
+      "path": "reports/Reproducibility.md",
+      "size_bytes": 10911,
+      "sha256": "f563be0f87d05dec93e62297c0e4b86da76da3bae7b8819b49d206877d15cd10"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "size_bytes": 83,
+      "sha256": "d5b9b71766a959db37131b93ea778f67cacb2dd9a26021a1a83acca9c4e46c59"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 347,
+      "sha256": "b1fbb655eaecda6f4efce074a9ab402fe078b8417aec7dc16e9def2ecdcf6f86"
+    },
+    {
+      "path": "results/base_results.json",
+      "size_bytes": 149,
+      "sha256": "060306637777e4e665b210f4a6c81d9c078540a207cdb07644528470e25ea737"
+    },
+    {
+      "path": "results/base_test_results.json",
+      "size_bytes": 101,
+      "sha256": "62c0e7990984db4887efb225513ca7986b88ed11e0b6e9ed6055398e261e26ec"
+    },
+    {
+      "path": "results/gradient_diagnostics_notebook.json",
+      "size_bytes": 2229,
+      "sha256": "f7dd1d9ffd0756c0a402e1ec1093c74a6c561ce262609992f13596e063bf7bbf"
+    },
+    {
+      "path": "results/model_comparison.csv",
+      "size_bytes": 375,
+      "sha256": "cc224e72107e3158deae3196b0d9bcd2319454f3fd346ff428ae095434e60734"
+    },
+    {
+      "path": "results/mtp_results.json",
+      "size_bytes": 148,
+      "sha256": "3f9d095e95cbcde335f34d9e0efaf4ae6051b8fd27903b10c3ce12c76cd17ce2"
+    },
+    {
+      "path": "results/mtp_test_results.json",
+      "size_bytes": 101,
+      "sha256": "13942f8441d745b32cea87d209b2a79ed6f223bb199db549aac4204bef590257"
+    },
+    {
+      "path": "results/notebook_saved_outputs.json",
+      "size_bytes": 980,
+      "sha256": "9c006cae3e4a0d3e5410d478f0e18c609ac27f742ce17f9be17d385e886093da"
+    },
+    {
+      "path": "results/README.md",
+      "size_bytes": 2499,
+      "sha256": "396c1808a4c7412f5a722cdc4cc373db268fc82e81ac4526f8b938b8f52ec140"
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "size_bytes": 3011,
+      "sha256": "d7f3b8b5a1b6971c2f5a62378e6b99b8428fd82956e3f1a10c32757abd1df1d3"
+    },
+    {
+      "path": "scripts/build_paper.py",
+      "size_bytes": 8103,
+      "sha256": "fa74a3c3e0c672100fad3a3c9a46ae3b79c1871efd3be816ad4a181da439d199"
+    },
+    {
+      "path": "scripts/make_figures.py",
+      "size_bytes": 7206,
+      "sha256": "f07e4976a795d7beddc91e2b811df1a0c9b0fcc8373c18f38962535e4c5da890"
+    },
+    {
+      "path": "scripts/verify_artifacts.py",
+      "size_bytes": 2859,
+      "sha256": "ab04dc2acf7fe070f283143174e57d21b5ec6ce2b8802e0aff8eaa4f6ed52cd0"
+    },
+    {
+      "path": "tests/conftest.py",
+      "size_bytes": 261,
+      "sha256": "66ccd77290eea0b973ca706bc11226b4ff8b8288e2b64e1f3dd21f6c03356170"
+    },
+    {
+      "path": "tests/test_checkpoints_optional.py",
+      "size_bytes": 2933,
+      "sha256": "8d39545d5acb8af134e110643c540c47c99a2ba03af713900642370fe9433aa9"
+    },
+    {
+      "path": "tests/test_configs.py",
+      "size_bytes": 1523,
+      "sha256": "125de04aff66edeb0e6f4ca23e59adf622d262947691a4b904ad15f6af6778e7"
+    },
+    {
+      "path": "tests/test_data.py",
+      "size_bytes": 1001,
+      "sha256": "a5760ccc4769e428b8fedf94ca244635c90179a0153b519058dd487c20db6d7c"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "size_bytes": 2077,
+      "sha256": "bfc35b94aef75b675747a31663e601d3a689956c28d405ccceaf61571c8d94d5"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "size_bytes": 2124,
+      "sha256": "378503e49952f0c1ea313e95282e23caec5d2b3520ff083c8a7e58cce30fcf15"
+    },
+    {
+      "path": "tests/test_models.py",
+      "size_bytes": 3568,
+      "sha256": "5b0f5d6c889753dc853e17d6fbd91c42789d7d217c595a4f567ffb15ecb4e7b1"
+    },
+    {
+      "path": "tests/test_notebook.py",
+      "size_bytes": 1842,
+      "sha256": "27ef2a1224cfef9bc9ea834b8b2abfb3898e78675e37f1f39f8a4c28d868dce7"
+    },
+    {
+      "path": "tests/test_objectives.py",
+      "size_bytes": 2999,
+      "sha256": "e6890995511a702556d2de040754440280c8da3fd64fb5ec3574811096d6be76"
+    },
+    {
+      "path": "tests/test_results.py",
+      "size_bytes": 5037,
+      "sha256": "6df0f48d2fdbae21f84d4d51bf5eddfe7bf87bd428d56e59ba5d9a61d9bf353c"
+    },
+    {
+      "path": "tests/test_training_loop.py",
+      "size_bytes": 1428,
+      "sha256": "c29be80c664726aa712c66653805eb82d16a78f4803aceeb580f2771d7a07b1b"
+    },
+    {
+      "path": "training/__init__.py",
+      "size_bytes": 454,
+      "sha256": "f48bab4150846cb0942b2a36f51a4bac3c6c77a7442d0136df8f880fa6152974"
+    },
+    {
+      "path": "training/common.py",
+      "size_bytes": 7035,
+      "sha256": "842c55009937ce7458abfe2d83fd4b6f0d1240b5bf7abb449225c2e765e5916f"
+    },
+    {
+      "path": "training/train_base.py",
+      "size_bytes": 5801,
+      "sha256": "00f1378e8d8ee078122bb2ed2736e17ed637033fc24716627f2e1519142099b2"
+    },
+    {
+      "path": "training/train_mtp.py",
+      "size_bytes": 6039,
+      "sha256": "d6f9e5b259c4a4a0f4fe8b3e5c6082c0defe7ee0a8b85fa730b51fdc2129c152"
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "base_ntp.pt",
+      "size_bytes": 497815217,
+      "sha256": "0da713c727a6fda6694dfce2fdf7ffdf678694e28a3627dc1cc4e3544f74c686",
+      "tracked": false
+    },
+    {
+      "file": "standard_mtp.pt",
+      "size_bytes": 500177951,
+      "sha256": "c14906615674880e1322bd748cd6e80157069f6037c79b004e1f82143f0e7ef0",
+      "tracked": false
+    }
+  ],
+  "notes": [
+    "Checkpoints are intentionally not tracked; they remain in the external Phase 1 backup.",
+    "The manifest excludes itself, Git metadata, caches, logs, archives, and model checkpoint files."
+  ]
+}
