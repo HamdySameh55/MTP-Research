@@ -1,0 +1,35 @@
+# Standard multi-token prediction (MTP) experiment.
+# Values match the final notebook configuration (cells 6 and 9):
+# two heads, offsets +1 and +2, loss weights [1.0, 0.5].
+experiment: standard_mtp
+seed: 42
+
+model:
+  name: gpt2
+  k: 2
+  loss_weights: [1.0, 0.5]
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  splits: [train, validation, test]
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  log_every: 100
+
+evaluation:
+  batch_size: 8
+
+output:
+  checkpoint: checkpoints/standard_mtp.pt
+  results: results/mtp_results.json
+  test_results: results/mtp_test_results.json

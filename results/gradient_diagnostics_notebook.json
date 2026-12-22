@@ -1,0 +1,32 @@
+{
+  "source": "notebooks/SELECTED_original.ipynb",
+  "source_cell": 25,
+  "source_output": "saved display_data output of the original notebook",
+  "status": "exploratory; transcribed from the notebook's saved output, not regenerated from the archived checkpoint",
+  "caveat": "The notebook's saved outputs come from a run whose metrics differ slightly from the archived JSON/CSV artifacts. The notebook does not record a run identifier linking this table to standard_mtp.pt, so it must not be presented as a measurement of the archived checkpoint.",
+  "method": "For each of five validation batches (batch size 2), compute the offset +1 and offset +2 cross-entropies, take gradients with respect to each Transformer block, flatten them, and compute cosine similarity. Negative cosine similarity is labelled a conflict.",
+  "num_batches": 5,
+  "batch_size": 2,
+  "layers": [
+    {"layer": 0, "mean_cosine": 0.4276, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 1, "mean_cosine": 0.4929, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 2, "mean_cosine": 0.4043, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 3, "mean_cosine": 0.4170, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 4, "mean_cosine": 0.3919, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 5, "mean_cosine": 0.3824, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 6, "mean_cosine": 0.3834, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 7, "mean_cosine": 0.3344, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 8, "mean_cosine": 0.1954, "conflict_batches": 0, "conflict_rate_percent": 0.0},
+    {"layer": 9, "mean_cosine": 0.1385, "conflict_batches": 1, "conflict_rate_percent": 20.0},
+    {"layer": 10, "mean_cosine": 0.0467, "conflict_batches": 3, "conflict_rate_percent": 60.0},
+    {"layer": 11, "mean_cosine": -0.1037, "conflict_batches": 4, "conflict_rate_percent": 80.0}
+  ],
+  "single_batch_check": {
+    "source_cell": 24,
+    "head_1_loss": 2.843501567840576,
+    "head_2_loss": 5.145580768585205,
+    "layer_11_cosine": -0.217122,
+    "conflicting_layers": 1,
+    "total_layers": 12
+  }
+}

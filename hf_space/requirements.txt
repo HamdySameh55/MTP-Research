@@ -1,0 +1,7 @@
+torch
+transformers
+datasets
+numpy
+pyyaml
+gradio
+huggingface_hub

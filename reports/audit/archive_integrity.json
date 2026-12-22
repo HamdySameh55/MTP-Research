@@ -1,0 +1,24 @@
+{
+  "scope": "Phase 1 backup ZIP versus extracted directory",
+  "zip": {
+    "name": "MTP_Phase1_Backup.zip",
+    "size_bytes": 927652753,
+    "sha256": "824188a41282bc9f1550d3c4b08ce696056c0988c9551b2a0310befd8f29b5be"
+  },
+  "entry_count": 7,
+  "entries": [
+    {"name": "base_ntp.pt", "size_bytes": 497815217, "sha256": "0da713c727a6fda6694dfce2fdf7ffdf678694e28a3627dc1cc4e3544f74c686"},
+    {"name": "standard_mtp.pt", "size_bytes": 500177951, "sha256": "c14906615674880e1322bd748cd6e80157069f6037c79b004e1f82143f0e7ef0"},
+    {"name": "base_results.json", "size_bytes": 149, "sha256": "060306637777e4e665b210f4a6c81d9c078540a207cdb07644528470e25ea737"},
+    {"name": "mtp_results.json", "size_bytes": 148, "sha256": "3f9d095e95cbcde335f34d9e0efaf4ae6051b8fd27903b10c3ce12c76cd17ce2"},
+    {"name": "base_test_results.json", "size_bytes": 101, "sha256": "62c0e7990984db4887efb225513ca7986b88ed11e0b6e9ed6055398e261e26ec"},
+    {"name": "mtp_test_results.json", "size_bytes": 101, "sha256": "13942f8441d745b32cea87d209b2a79ed6f223bb199db549aac4204bef590257"},
+    {"name": "model_comparison.csv", "size_bytes": 375, "sha256": "cc224e72107e3158deae3196b0d9bcd2319454f3fd346ff428ae095434e60734"}
+  ],
+  "extracted_file_count": 7,
+  "only_in_zip": [],
+  "only_in_extracted": [],
+  "all_sizes_match": true,
+  "all_hashes_match": true,
+  "result": "PASS: ZIP and extracted backup are byte-for-byte equivalent"
+}

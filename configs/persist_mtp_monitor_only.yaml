@@ -1,0 +1,42 @@
+# Condition F: Persistence monitor only, no projection (isolate detection/logging).
+# Same settings as condition D but mode=monitor_only so gradients are unchanged.
+experiment: persist_mtp_F_monitor_only
+seed: 42
+
+model:
+  name: gpt2
+  k: 2
+  loss_weights: [1.0, 0.5]
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  splits: [train, validation, test]
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  log_every: 100
+
+evaluation:
+  batch_size: 8
+
+persist:
+  mode: monitor_only
+  selected_layers: [8, 9, 10, 11]
+  window: 50
+  threshold: 0.0
+  consecutive: 3
+  check_every: 1
+
+output:
+  checkpoint: checkpoints/persist_mtp_F_monitor_only.pt
+  results: results/persist_mtp_F_monitor_only_results.json
+  test_results: results/persist_mtp_F_monitor_only_test_results.json

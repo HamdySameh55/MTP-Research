@@ -1,0 +1,41 @@
+# Condition E: PERSIST-MTP, all shared layers (test whether early layers matter).
+experiment: persist_mtp_E_all_layers
+seed: 42
+
+model:
+  name: gpt2
+  k: 2
+  loss_weights: [1.0, 0.5]
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  splits: [train, validation, test]
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  log_every: 100
+
+evaluation:
+  batch_size: 8
+
+persist:
+  mode: persist
+  selected_layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  # all 12 shared blocks
+  window: 50
+  threshold: 0.0
+  consecutive: 3
+  check_every: 1
+
+output:
+  checkpoint: checkpoints/persist_mtp_E_all_layers.pt
+  results: results/persist_mtp_E_all_layers_results.json
+  test_results: results/persist_mtp_E_all_layers_test_results.json

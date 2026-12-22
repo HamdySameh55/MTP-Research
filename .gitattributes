@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Preserve byte-for-byte artifacts. The notebook hash is part of the audit.
+*.ipynb -text
+*.pt -text
+*.pth -text
+*.pdf -text
+*.png -text

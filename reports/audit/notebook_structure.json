@@ -1,0 +1,22 @@
+{
+  "file": "notebooks/SELECTED_original.ipynb",
+  "size_bytes": 314726,
+  "sha256": "8419f10e4af6a23e6f151680fb5ceb966b8f44a5af864b0a08e93c450a079fa7",
+  "nbformat": 4,
+  "total_cells": 42,
+  "code_cells": 39,
+  "markdown_cells": 3,
+  "cells_with_outputs": 35,
+  "empty_cells": [26, 35],
+  "non_python_code_cells": [12, 19, 22, 27, 28, 29, 30, 31, 34, 36, 38, 39, 41],
+  "non_python_classification": {
+    "markdown_prose": [12, 19],
+    "horizontal_rules": [22, 27, 28, 29, 30, 31, 34, 36, 38, 39, 41]
+  },
+  "colab_specific_cell": 32,
+  "final_model_cell": 6,
+  "obsolete_model_cell": 5,
+  "notebook_claim_about_cell_count": 37,
+  "actual_cell_count": 42,
+  "preservation": "Copied byte-for-byte; hash matches the source notebook."
+}

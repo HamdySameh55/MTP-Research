@@ -1,0 +1,48 @@
+# Reference configuration used to audit the archived Phase 1 artifacts.
+#
+# These are the settings reported in the original notebook for the run whose
+# JSON/CSV outputs are stored in results/.  The notebook's saved cell outputs
+# show a different (earlier) run; see reports/Notebook_Audit.md.
+experiment: phase1_archived_reference
+seed: 42
+
+model:
+  name: gpt2
+  backbone_parameters: 124439808
+  mtp_parameters: 125030400
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  train_blocks: 9486
+  validation_blocks: 980
+  test_blocks: 1123
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  optimizer: AdamW
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  optimizer_steps: 1186
+  mtp_heads: 2
+  mtp_offsets: [1, 2]
+  loss_weights: [1.0, 0.5]
+  primary_evaluation_head: 1
+
+reference_results:
+  base:
+    validation: {loss: 3.199965056335034, perplexity: 24.531672955571043, top1_acc: 0.4111924769907963}
+    test: {loss: 3.1836995344665024, perplexity: 24.13588010736652, top1_acc: 0.4155116721666405}
+    train_time_s: 289.5
+    peak_mem_GB: 5.04
+  mtp:
+    validation: {loss: 3.255976166833921, perplexity: 25.9449287554967, top1_acc: 0.40628651460584236}
+    test: {loss: 3.239812584163786, perplexity: 25.528936771942675, top1_acc: 0.4104237598868577}
+    train_time_s: 349.0
+    peak_mem_GB: 6.77

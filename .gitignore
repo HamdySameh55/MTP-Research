@@ -1,0 +1,58 @@
+# Model checkpoints (large files)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+
+# Raw data and dataset caches
+data/*.arrow
+data/*.parquet
+data/**/*.arrow
+data/**/*.parquet
+.cache/
+**/huggingface/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+
+# Local run outputs
+runs/
+outputs/
+*.log
+*.jsonl
+
+# Archives and secrets
+*.zip
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

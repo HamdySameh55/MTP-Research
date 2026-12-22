@@ -1,0 +1,44 @@
+# PERSIST-MTP primary condition (D): persistence-gated selective projection.
+# Phase 2 proposal, Section 4 initial hyperparameters:
+#   selected layers = final 4 blocks (8-11), window=50, c=3, tau=0.0, lambda=0.5
+experiment: persist_mtp_D
+seed: 42
+
+model:
+  name: gpt2
+  k: 2
+  loss_weights: [1.0, 0.5]
+
+data:
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  tokenizer: gpt2
+  block_size: 256
+  splits: [train, validation, test]
+
+training:
+  batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  epochs: 1
+  precision: fp16
+  log_every: 100
+
+evaluation:
+  batch_size: 8
+
+# PERSIST-MTP-specific settings (see docs/phase2_proposal.md Section 3-4)
+persist:
+  mode: persist          # "persist" | "immediate" | "monitor_only"
+  selected_layers: [8, 9, 10, 11]  # final 4 Transformer blocks
+  window: 50             # rolling window w
+  threshold: 0.0         # conflict threshold tau
+  consecutive: 3         # consecutive checks c required to activate
+  check_every: 1         # monitor every step
+
+output:
+  checkpoint: checkpoints/persist_mtp_D.pt
+  results: results/persist_mtp_D_results.json
+  test_results: results/persist_mtp_D_test_results.json

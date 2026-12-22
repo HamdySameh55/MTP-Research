@@ -1,0 +1,5 @@
+# Evaluation defaults.
+# The archived test evaluation used batch size 8 for both models (cells 17-18).
+batch_size: 8
+split: test
+max_batches: null
