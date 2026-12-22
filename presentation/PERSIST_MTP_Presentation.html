@@ -282,7 +282,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 2 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 2 / 11</span></div>
 </section>
 
 <!-- SLIDE 3: METHOD -->
@@ -323,7 +323,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 3 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 3 / 11</span></div>
 </section>
 
 <!-- SLIDE 4: CONTROLLED EXPERIMENTAL SETUP -->
@@ -365,7 +365,7 @@
       </table>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 4 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 4 / 11</span></div>
 </section>
 
 <!-- SLIDE 5: REQUIRED 3-MODEL COMPARISON -->
@@ -425,7 +425,7 @@
   <div class="card accent" style="margin-top:16pt;">
     <p><strong>Key Takeaway:</strong> Condition <strong>H</strong> improves over Standard MTP on <strong>every seed</strong> (−0.575 val PPL, −0.581 test PPL, +0.19 pp test top-1) with <strong>zero extra parameters or memory</strong> and no wall-clock penalty — while honestly still trailing Base NTP by +0.81 PPL at 124M / 1-epoch scale.</p>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 5 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 5 / 11</span></div>
 </section>
 
 <!-- SLIDE 6: ABLATIONS & VISUAL COMPARISON -->
@@ -459,7 +459,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 6 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 6 / 11</span></div>
 </section>
 
 <!-- SLIDE 7: CONFLICT DIAGNOSTICS -->
@@ -491,7 +491,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 7 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 7 / 11</span></div>
 </section>
 
 <!-- SLIDE 8: BONUS INFERENCE OPTIMIZATION -->
@@ -536,13 +536,58 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 8 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 8 / 11</span></div>
+</section>
+
+<!-- SLIDE 9: FINALIZED SCORES MASTER SCORECARD -->
+<section class="slide">
+  <div class="header">
+    <h2>8. Finalized Scores Master Scorecard (All Runs)</h2>
+    <div class="tag">Complete Verified Numbers</div>
+  </div>
+  <div class="grid-60-40">
+    <div>
+      <table style="font-size:10.4pt;">
+        <thead>
+          <tr><th>ID</th><th>Condition (3 Seeds)</th><th>Val PPL</th><th>Test PPL</th><th>Test Top-1</th><th>Δ vs B</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Base NTP</td><td><strong>24.558 ± 0.021</strong></td><td><strong>24.153 ± 0.025</strong></td><td><strong>41.55%</strong></td><td>−1.380</td></tr>
+          <tr><td><strong>B</strong></td><td>Standard MTP (λ=0.5)</td><td>25.938 ± 0.027</td><td>25.540 ± 0.034</td><td>41.02%</td><td>0.000</td></tr>
+          <tr><td><strong>C</strong></td><td>Immediate PCGrad (s42)</td><td>25.930</td><td>25.520</td><td>41.00%</td><td>+0.020</td></tr>
+          <tr><td><strong>D</strong></td><td>PERSIST (L8–11, λ=0.5)</td><td>25.960 ± 0.031</td><td>25.559 ± 0.037</td><td>40.96%</td><td>+0.022</td></tr>
+          <tr><td><strong>E</strong></td><td>PERSIST (All 12 layers)</td><td>25.889 ± 0.034</td><td>25.482 ± 0.040</td><td>40.98%</td><td>−0.049</td></tr>
+          <tr><td><strong>G</strong></td><td>MTP + Balanced λ</td><td>25.384 ± 0.011</td><td>24.984 ± 0.013</td><td>41.23%</td><td>−0.554</td></tr>
+          <tr class="highlight"><td><strong>H</strong></td><td>PERSIST + Balanced λ</td><td><strong>25.363 ± 0.009</strong></td><td><strong>24.959 ± 0.009</strong></td><td><strong>41.21%</strong></td><td><strong>−0.575</strong></td></tr>
+          <tr class="neg"><td><strong>I</strong></td><td>Adam Sign Masking</td><td>26.397 ± 0.022</td><td>25.990 ± 0.017</td><td>40.71%</td><td>+0.460</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card good" style="margin-bottom:10pt;">
+        <h3>Bonus Scorecard (T4, 15 Prompts)</h3>
+        <table style="font-size:10pt;">
+          <thead><tr><th>Method</th><th>Speedup</th><th>Quality</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><strong>SDPA (32 / 128)</strong></td><td><strong>1.186× / 1.169×</strong></td><td>100% · ΔPPL 0</td></tr>
+            <tr class="highlight"><td><strong>SDPA (L=512 / 960)</strong></td><td><strong>1.225× / 1.207×</strong></td><td>100% match</td></tr>
+            <tr class="neg"><td>Speculative (32 / 128)</td><td>0.581× / 0.716×</td><td>15/15 exact</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card accent">
+        <h3>Standalone HTML Dashboard</h3>
+        <p style="font-size:11pt;">All finalized tables, deltas, conflict curves, and links are packaged in <code>FINAL_SUMMARY.html</code> (works offline in any browser).</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 9 / 11</span></div>
 </section>
 
 <!-- SLIDE 9: LIVE DEMO -->
 <section class="slide">
   <div class="header">
-    <h2>8. Live Demonstration &amp; Reproducible Artifacts</h2>
+    <h2>9. Live Demonstration &amp; Reproducible Artifacts</h2>
     <div class="tag">ZeroGPU Gradio Space</div>
   </div>
   <div class="grid-3" style="margin-bottom:18pt;">
@@ -577,13 +622,13 @@
     <div style="font-size:18pt; font-weight:800; margin-bottom:4pt;">▶ Switching to Live Demo Now</div>
     <div style="font-size:12.5pt; color:#b6d9f7;">Tab 1: Base NTP vs. Standard MTP vs. PERSIST-MTP (H) &nbsp;|&nbsp; Tab 2: Eager vs. SDPA Fast Attention</div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 9 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 10 / 11</span></div>
 </section>
 
 <!-- SLIDE 10: CONCLUSION & Q&A -->
 <section class="slide">
   <div class="header">
-    <h2>9. Conclusions, Limitations &amp; Q&amp;A</h2>
+    <h2>10. Conclusions, Limitations &amp; Q&amp;A</h2>
     <div class="tag">Summary</div>
   </div>
   <div class="grid-2">
@@ -611,7 +656,7 @@
       </div>
     </div>
   </div>
-  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 10 / 10</span></div>
+  <div class="footer"><span>PERSIST-MTP · AIE417 Final Project</span><span>Slide 11 / 11</span></div>
 </section>
 
 </body>
