@@ -69,11 +69,12 @@ The primary gradient is **never** modified; projection is released when the wind
 **Phase 2b additions** (after the first full run showed PERSIST ≈ Standard):
 
 - **G — norm-balanced auxiliary weighting:** replace the fixed aux weight $0.5$ with a balanced
-  scheme that scales the auxiliary loss by the relative per-step loss magnitudes (effective mean
-  weight $\approx 0.34$ instead of $0.5$).
+  scheme that scales the auxiliary gradient weight per step by the ratio of global gradient $L_2$
+  norms, $\lambda_t = \operatorname{clip}(\lVert g_p \rVert_2 / (\lVert g_a \rVert_2 + \varepsilon),\, 0.05,\, 2.0)$
+  (effective mean weight $\approx 0.34$ instead of $0.5$).
 - **H — PERSIST + balanced weighting** (the full recipe).
 - **I — Adam-aware sign masking** (zero the auxiliary gradient componentwise where it opposes the
-  primary in *Adam-preconditioned* space).
+  primary in coordinate sign space).
 
 ### Final condition set (what actually ran)
 
@@ -176,12 +177,12 @@ generation, 15 shared prompts, budgets 32/128, greedy, KV cache on, T4:
 
 | Budget | Baseline (cached) | Speculative | Speedup | Quality |
 |---|---|---|---|---|
-| 32 tok | 0.290 s · 110.5 tok/s · 0.51 GB | 0.492 s · 65.0 tok/s · 0.87 GB | **0.589×** | 15/15 exact |
-| 128 tok | 1.122 s · 114.1 tok/s · 0.52 GB | 1.569 s · 81.6 tok/s · 0.88 GB | **0.715×** | 15/15 exact |
+| 32 tok | 0.320 s · 100.1 tok/s · 0.51 GB | 0.550 s · 58.2 tok/s · 0.87 GB | **0.581×** | 15/15 exact |
+| 128 tok | 1.249 s · 102.5 tok/s · 0.52 GB | 1.745 s · 73.4 tok/s · 0.88 GB | **0.716×** | 15/15 exact |
 
-KV-cache control (same notebook): 0.97× / 1.04× — confirms the cached baseline assumption.
+KV-cache control (same notebook): 0.954× / 0.974× — confirms the cached baseline assumption.
 
-**Verdict: a correct but *negative* result.** Lossless (100% exact match) yet **slower**: at batch-1,
+**Verdict: a correct but negative result.** Lossless (100% exact match) yet **slower**: at batch-1,
 short-prompt, small-model scale, the draft model's forward pass and assisted-generation bookkeeping
 cost more than the accepted-prefix savings. Kept as rigorous negative evidence; not the submitted
 bonus.

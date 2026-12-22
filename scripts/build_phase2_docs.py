@@ -531,6 +531,14 @@ body {
   font-size: 9.2pt;
   color: #d6e6f5;
 }
+.title-block code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.title-block a {
+  color: #93d5ff;
+  text-decoration: underline;
+}
 h2 {
   font-size: 13pt;
   color: #0f2942;
@@ -679,9 +687,10 @@ def main() -> None:
     targets = [
         (ROOT / "reports" / "paper" / "MTP_Phase2_Paper.md", ROOT / "reports" / "paper" / "MTP_Phase2_Paper.pdf", True),
     ]
-    guide_md = ROOT / "PROJECT_GUIDE.md"
-    if guide_md.is_file():
-        targets.append((guide_md, ROOT / "PROJECT_GUIDE.pdf", False))
+    for name in ("PROJECT_GUIDE.md", "PROJECT_REPORT.md"):
+        p = ROOT / name
+        if p.is_file():
+            targets.append((p, p.with_suffix(".pdf"), False))
     for md_p, pdf_p, is_ieee in targets:
         render_pdf(md_p, pdf_p, ieee=is_ieee)
 
