@@ -1,0 +1,161 @@
+{
+  "declared_bonus_technique": "speculative_decoding",
+  "target_model": "gpt2",
+  "draft_model": "distilgpt2",
+  "n_prompts": 15,
+  "prompts": [
+    "The quick brown fox jumps over the lazy dog",
+    "Once upon a time in a faraway kingdom, there lived a",
+    "In the beginning God created the heaven and the earth.",
+    "To be or not to be, that is the question",
+    "The capital of France is",
+    "Machine learning models learn patterns from large amounts of",
+    "The industrial revolution began in Britain in the late",
+    "Water boils at a temperature of one hundred degrees",
+    "The library was quiet except for the sound of",
+    "In the year 1969, humans first walked on the",
+    "A balanced diet includes fruits, vegetables, whole grains, and",
+    "The train arrived at the station just as the",
+    "Modern computers store information in binary digits called",
+    "The Amazon rainforest is home to millions of species of",
+    "When the sun rises over the mountains, the valley"
+  ],
+  "token_budgets": [
+    32,
+    128
+  ],
+  "primary_token_budget": 128,
+  "by_budget": {
+    "32": {
+      "standard_cached": {
+        "avg_latency_s": 0.3195,
+        "total_time_s": 4.7931,
+        "throughput_tok_s": 100.14,
+        "peak_mem_GB": 0.51,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "use_cache": true
+      },
+      "standard_no_cache": {
+        "avg_latency_s": 0.3049,
+        "total_time_s": 4.5738,
+        "throughput_tok_s": 104.95,
+        "peak_mem_GB": 0.51,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "use_cache": false
+      },
+      "speculative": {
+        "avg_latency_s": 0.5497,
+        "total_time_s": 8.2457,
+        "throughput_tok_s": 58.21,
+        "peak_mem_GB": 0.87,
+        "total_gen_tokens": 480,
+        "n_prompts": 15
+      },
+      "speedup_vs_cached_standard": 0.581,
+      "throughput_ratio_vs_cached_standard": 0.581,
+      "quality_exact_match": 1.0
+    },
+    "128": {
+      "standard_cached": {
+        "avg_latency_s": 1.2489,
+        "total_time_s": 18.7339,
+        "throughput_tok_s": 102.49,
+        "peak_mem_GB": 0.52,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "use_cache": true
+      },
+      "standard_no_cache": {
+        "avg_latency_s": 1.2169,
+        "total_time_s": 18.2529,
+        "throughput_tok_s": 105.19,
+        "peak_mem_GB": 0.52,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "use_cache": false
+      },
+      "speculative": {
+        "avg_latency_s": 1.7448,
+        "total_time_s": 26.1727,
+        "throughput_tok_s": 73.36,
+        "peak_mem_GB": 0.88,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15
+      },
+      "speedup_vs_cached_standard": 0.716,
+      "throughput_ratio_vs_cached_standard": 0.716,
+      "quality_exact_match": 1.0
+    }
+  },
+  "kv_cache_control": {
+    "32": {
+      "cached": {
+        "avg_latency_s": 0.3195,
+        "total_time_s": 4.7931,
+        "throughput_tok_s": 100.14,
+        "peak_mem_GB": 0.51,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "use_cache": true
+      },
+      "no_cache": {
+        "avg_latency_s": 0.3049,
+        "total_time_s": 4.5738,
+        "throughput_tok_s": 104.95,
+        "peak_mem_GB": 0.51,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "use_cache": false
+      },
+      "speedup_no_cache_over_cached": 0.954,
+      "quality_exact_match": 1.0
+    },
+    "128": {
+      "cached": {
+        "avg_latency_s": 1.2489,
+        "total_time_s": 18.7339,
+        "throughput_tok_s": 102.49,
+        "peak_mem_GB": 0.52,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "use_cache": true
+      },
+      "no_cache": {
+        "avg_latency_s": 1.2169,
+        "total_time_s": 18.2529,
+        "throughput_tok_s": 105.19,
+        "peak_mem_GB": 0.52,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "use_cache": false
+      },
+      "speedup_no_cache_over_cached": 0.974,
+      "quality_exact_match": 1.0
+    }
+  },
+  "primary": {
+    "max_new_tokens": 128,
+    "standard_cached": {
+      "avg_latency_s": 1.2489,
+      "total_time_s": 18.7339,
+      "throughput_tok_s": 102.49,
+      "peak_mem_GB": 0.52,
+      "total_gen_tokens": 1920,
+      "n_prompts": 15,
+      "use_cache": true
+    },
+    "speculative": {
+      "avg_latency_s": 1.7448,
+      "total_time_s": 26.1727,
+      "throughput_tok_s": 73.36,
+      "peak_mem_GB": 0.88,
+      "total_gen_tokens": 1920,
+      "n_prompts": 15
+    },
+    "speedup": 0.716,
+    "throughput_ratio": 0.716,
+    "quality_exact_match": 1.0
+  }
+}

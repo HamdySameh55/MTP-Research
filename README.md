@@ -57,6 +57,7 @@ at L = 128/512/960. Speculative decoding (documented negative): 0.589×/0.715×,
 MTP-Research/
 ├── README.md
 ├── LICENSE
+├── PROJECT_GUIDE.md / .pdf         # complete plain-English project & defense guide
 ├── PROJECT_REPORT.md              # full project narrative: everything we tried
 ├── PROJECT_REPORT.pdf
 ├── requirements.txt / requirements-dev.txt / pyproject.toml
@@ -66,29 +67,33 @@ MTP-Research/
 │   ├── persist_mtp.yaml            # PERSIST-MTP, final 4 layers (D)
 │   ├── persist_mtp_immediate.yaml  # immediate PCGrad (C)
 │   ├── persist_mtp_all_layers.yaml # all-layer PERSIST (E)
-│   └── persist_mtp_monitor_only.yaml
+│   ├── persist_mtp_monitor_only.yaml
+│   ├── mtp_balanced_G.yaml         # norm-balanced auxiliary weighting (G)
+│   ├── persist_mtp_balanced_H.yaml # PERSIST + norm-balanced weighting (H, best)
+│   └── mtp_sign_mask_I.yaml        # Adam-aware sign masking ablation (I)
 ├── data/                           # WikiText-2 loader (Salesforce/wikitext)
 ├── models/
 │   ├── base_ntp.py / mtp_model.py / objectives.py
 │   ├── gradient_monitor.py         # rolling-window conflict monitor
-│   └── projection.py               # selective gradient projection
+│   └── projection.py               # selective gradient projection & sign masking
 ├── training/
 │   ├── common.py / train_base.py / train_mtp.py
-│   └── persist_mtp.py              # PERSIST-MTP entry point
+│   └── persist_mtp.py              # PERSIST-MTP entry point (all conditions C-I)
 ├── evaluation/                     # metrics, checkpoint eval, gradient diagnostics
 ├── tests/                          # incl. hand-computed projection/monitor tests (CPU)
 ├── notebooks/
-│   ├── SELECTED_original.ipynb     # Phase 1 original (preserved)
-│   ├── PERSIST_MTP_Phase2.ipynb    # 22 jobs, ablations, multi-seed, spec bonus, Spaces
-│   └── BONUS_Fast_Attention.ipynb  # SUBMITTED bonus: SDPA vs eager benchmark
-├── results/                        # Phase 1 archived JSON/CSV artifacts
+│   ├── SELECTED_original.ipynb     # Phase 1 original (preserved, SHA-256 verified)
+│   ├── Phase2_PERSIST_MTP_Experiments.ipynb      # 22 jobs, ablations, multi-seed, spec bonus
+│   └── Bonus_Fast_Attention_SDPA_Benchmark.ipynb # SUBMITTED bonus: SDPA vs eager benchmark
+├── results/                        # Phase 1 + Phase 2 JSON/CSV results & bonus JSONs
 ├── reports/
 │   ├── Experimental_Results.md     # Phase 1 audit + Phase 2 full tables (§10)
 │   ├── Reproducibility.md          # Phase 1 audit + Phase 2 protocol (§10)
 │   ├── Notebook_Audit.md
+│   ├── figures/                    # Phase 1 + Phase 2 comparison & conflict plots
 │   └── paper/
 │       ├── MTP_Phase1_Paper.md / .html / .pdf
-│       └── MTP_Phase2_Paper.md / .pdf   # IEEE 6-page paper (both bonuses)
+│       └── MTP_Phase2_Paper.md / .pdf   # IEEE 2-column paper (both bonuses)
 ├── docs/                           # architecture, training, evaluation, phase2 proposal
 ├── hf_space/                       # Gradio demo app + static results page source
 └── scripts/                        # build_paper, make_figures, verify_artifacts, ...
@@ -112,14 +117,14 @@ fixed-weight proposal is neutral, and sign masking is harmful.
 Run the full study on Colab / Kaggle (no pre-downloads; installs its own deps):
 
 ```
-notebooks/PERSIST_MTP_Phase2.ipynb    # execute all cells on a GPU runtime
-notebooks/BONUS_Fast_Attention.ipynb  # submitted bonus benchmark (~5-8 min)
+notebooks/Phase2_PERSIST_MTP_Experiments.ipynb      # execute all cells on a GPU runtime
+notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb # submitted bonus benchmark (~5-8 min)
 ```
 
-Or train a single condition locally:
+Or train a single condition locally (e.g., Condition H, best recipe):
 
 ```
-python -m training.persist_mtp --config configs/persist_mtp.yaml
+python -m training.persist_mtp --config configs/persist_mtp_balanced_H.yaml
 ```
 
 ## Bonus — inference acceleration (both attempts; fast attention submitted)
@@ -135,7 +140,7 @@ decoding, KV cache on, and the same T4 GPU, with CUDA-synchronised median-of-3 t
    sdpa) with the state-dict SHA-256 hash asserted equal; kernel probe first (FlashAttention needs
    SM 8.0+ — unavailable on T4/SM 7.5, where the memory-efficient fused kernel is used instead).
    **1.18× end-to-end, PPL Δ = 0.0000, 100% token agreement, equal memory** — see
-   `notebooks/BONUS_Fast_Attention.ipynb`.
+   `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb`.
 
 ## Live demonstration (discussion marks)
 
@@ -150,13 +155,14 @@ decoding, KV cache on, and the same T4 GPU, with CUDA-synchronised median-of-3 t
 
 | Deliverable | Where |
 |---|---|
+| Project explanation & defense guide (MD + PDF) | `PROJECT_GUIDE.md` / `PROJECT_GUIDE.pdf` |
 | Full project report (MD + PDF) | `PROJECT_REPORT.md` / `PROJECT_REPORT.pdf` |
-| IEEE paper (MD + PDF, 6 pages) | `reports/paper/MTP_Phase2_Paper.md` / `.pdf` |
+| IEEE paper (MD + PDF, 2-column) | `reports/paper/MTP_Phase2_Paper.md` / `.pdf` |
 | Phase 1 paper (MD/HTML/PDF) | `reports/paper/MTP_Phase1_Paper.*` |
-| Results tables (Phase 1 + Phase 2) | `reports/Experimental_Results.md` |
+| Results tables (Phase 1 + Phase 2) | `reports/Experimental_Results.md`, `results/phase2_*` |
 | Reproducibility (Phase 1 + Phase 2) | `reports/Reproducibility.md` |
-| Submitted bonus notebook | `notebooks/BONUS_Fast_Attention.ipynb` |
-| Main study notebook (22 jobs) | `notebooks/PERSIST_MTP_Phase2.ipynb` |
+| Submitted bonus notebook | `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb` |
+| Main study notebook (22 jobs) | `notebooks/Phase2_PERSIST_MTP_Experiments.ipynb` |
 
 ## Phase status
 
@@ -167,6 +173,12 @@ decoding, KV cache on, and the same T4 GPU, with CUDA-synchronised median-of-3 t
 | Phase 2b | Weighting / sign-mask follow-ups after D ≈ B | Complete (22 jobs) |
 | Bonus | Fast attention (submitted) + speculative decoding (documented) | Complete |
 | Demo | Gradio three-model comparison on ZeroGPU + results page | Live |
+
+## Code Attribution & AI-Assisted Development Disclosure
+
+- **Original code:** `models/gradient_monitor.py`, `models/projection.py`, `training/persist_mtp.py`, `evaluation/gradient_diagnostics.py`, `hf_space/app.py`, all Phase 2 configs/tests, and the experiment/benchmark notebooks.
+- **Adapted / reused upstream components:** GPT-2 backbone and tokenizer via Hugging Face `transformers` (`GPT2LMHeadModel`, `AutoTokenizer`), WikiText-2 Raw via Hugging Face `datasets` (`Salesforce/wikitext`), PyTorch SDPA (`attn_implementation="sdpa"`), and assisted generation for speculative decoding. Multi-token prediction follows Gloeckle et al. (2024); gradient projection is inspired by PCGrad (Yu et al., 2020).
+- **AI-assisted development:** AI coding assistants were used to help structure repository scaffolding, audit code/artifacts, write unit tests, and format documentation/LaTeX. All experimental designs, training runs, result verifications, and technical conclusions were executed and verified by the project team.
 
 ## License and citation
 

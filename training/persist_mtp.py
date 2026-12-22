@@ -32,6 +32,8 @@ Use ``--max-steps`` only for smoke tests; it is not the archived experiment.
 from __future__ import annotations
 
 import argparse
+import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -162,6 +164,9 @@ def main() -> None:
     weights = [float(w) for w in model_cfg.get("loss_weights", [1.0, 0.5])]
     if len(weights) != k:
         raise ValueError(f"expected {k} loss weights, got {weights}")
+    aux_weight_mode = str(model_cfg.get("aux_weight_mode", "fixed"))
+    if aux_weight_mode not in ("fixed", "balanced"):
+        raise ValueError(f"Unknown model.aux_weight_mode: {aux_weight_mode}")
 
     blocks, _tokenizer = load_wikitext_blocks(
         dataset_name=data_cfg["dataset"],
@@ -184,11 +189,11 @@ def main() -> None:
     threshold = float(persist_cfg.get("threshold", 0.0))
     consecutive = int(persist_cfg.get("consecutive", 3))
     check_every = int(persist_cfg.get("check_every", 1))
-    mode = str(persist_cfg.get("mode", "persist"))  # "persist" | "immediate" | "monitor_only"
+    mode = str(persist_cfg.get("mode", "persist"))  # "persist" | "immediate" | "monitor_only" | "none" | "signmask"
     print(
-        f"PERSIST-MTP: mode={mode}, selected_layers={selected_layers}, "
-        f"window={window}, threshold={threshold}, consecutive={consecutive}, "
-        f"check_every={check_every}"
+        f"PERSIST-MTP: mode={mode}, aux_weight_mode={aux_weight_mode}, "
+        f"selected_layers={selected_layers}, window={window}, "
+        f"threshold={threshold}, consecutive={consecutive}, check_every={check_every}"
     )
 
     monitor = GradientConflictMonitor(
@@ -210,8 +215,14 @@ def main() -> None:
         betas=training_cfg["betas"],
         eps=float(training_cfg["eps"]),
     )
-    scaler = make_grad_scaler(device)
     reset_peak_memory_stats(device)
+
+    def _global_grad_sq() -> float:
+        s = 0.0
+        for p in model.parameters():
+            if p.grad is not None:
+                s += float(p.grad.detach().pow(2).sum())
+        return s
 
     batch_size = int(training_cfg["batch_size"])
     log_every = int(training_cfg["log_every"])
@@ -226,6 +237,7 @@ def main() -> None:
     model.train()
     step_records: list[dict] = []
     conflict_log: list[dict] = []
+    aux_weight_history: list[float] = []
     start = time.perf_counter()
 
     for step, start_index in enumerate(range(0, len(order), batch_size)):
@@ -247,19 +259,34 @@ def main() -> None:
             raise ValueError(f"heads/weights mismatch: {len(head_losses)} vs {len(weights)}")
         loss_primary = head_losses[0]
         loss_auxiliary = head_losses[1]
-        total_loss = torch.zeros((), device=batch.device, dtype=torch.float32)
-        for weight, head_loss in zip(weights, head_losses):
-            total_loss = total_loss + float(weight) * head_loss.float()
 
         # --- Primary loss backward: capture g_primary ---
         loss_primary.backward(retain_graph=True)
         _capture_primary_gradients(model, selected_layers)
+        primary_grad_sq = _global_grad_sq() if aux_weight_mode == "balanced" else None
         model.zero_grad(set_to_none=True)
 
         # --- Auxiliary loss backward: capture g_auxiliary ---
         loss_auxiliary.backward(retain_graph=True)
         layer_gradients = _collect_layer_gradients(model, selected_layers)
+        aux_grad_sq = _global_grad_sq() if aux_weight_mode == "balanced" else None
         model.zero_grad(set_to_none=True)
+
+        # Norm-balanced auxiliary weight (conditions G/H):
+        # lambda_t = clip(||g_p||_2 / (||g_a||_2 + eps), 0.05, 2.0)
+        if aux_weight_mode == "balanced":
+            assert primary_grad_sq is not None and aux_grad_sq is not None
+            lambda_aux = max(
+                0.05, min(2.0, math.sqrt(primary_grad_sq) / (math.sqrt(aux_grad_sq) + 1e-12))
+            )
+            aux_weight_history.append(lambda_aux)
+        else:
+            lambda_aux = float(weights[1]) if len(weights) > 1 else 0.5
+
+        step_weights = [float(weights[0]), lambda_aux] + [float(w) for w in weights[2:]]
+        total_loss = torch.zeros((), device=batch.device, dtype=torch.float32)
+        for weight, head_loss in zip(step_weights, head_losses):
+            total_loss = total_loss + float(weight) * head_loss.float()
 
         # --- Monitor + selective projection on selected layers ---
         do_check = (step % check_every) == 0
@@ -267,14 +294,14 @@ def main() -> None:
         layer_combined: dict[int, torch.Tensor] = {}
 
         if do_check and layer_gradients:
-            if mode == "monitor_only":
+            if mode in ("monitor_only", "none"):
                 # Detection/logging only: ordinary combined gradient everywhere.
                 conflicted_flags = monitor.update(layer_gradients)
                 for layer in selected_layers:
                     if layer in layer_gradients:
                         g_p, g_a = layer_gradients[layer]
                         layer_combined[layer] = combine_gradients(
-                            g_p, g_a, auxiliary_weight=projector.auxiliary_weight, project=False
+                            g_p, g_a, auxiliary_weight=lambda_aux, project=False
                         )
 
             elif mode == "immediate":
@@ -288,12 +315,24 @@ def main() -> None:
                     if project:
                         projector.projection_events[layer] += 1
                     layer_combined[layer] = combine_gradients(
-                        g_p, g_a, auxiliary_weight=projector.auxiliary_weight, project=project
+                        g_p, g_a, auxiliary_weight=lambda_aux, project=project
+                    )
+
+            elif mode == "signmask":
+                # Adam-aware sign masking (condition I): zero opposing coordinates.
+                conflicted_flags = monitor.update(layer_gradients)
+                for layer in selected_layers:
+                    if layer not in layer_gradients:
+                        continue
+                    g_p, g_a = layer_gradients[layer]
+                    projector.projection_events[layer] += 1
+                    layer_combined[layer] = combine_gradients(
+                        g_p, g_a, auxiliary_weight=lambda_aux, sign_mask=True
                     )
 
             else:
                 # PERSIST-MTP: persistence-gated selective projection.
-                layer_combined = projector(layer_gradients)
+                layer_combined = projector(layer_gradients, auxiliary_weight=lambda_aux)
                 conflicted_flags = {
                     layer: bool(monitor.states[layer].is_conflicted)
                     for layer in selected_layers
@@ -315,10 +354,12 @@ def main() -> None:
 
         # Overwrite selected-block gradients with the (possibly projected)
         # combined gradient. When no check happened this step, .grad already
-        # holds the ordinary combined gradient from full_loss.backward(), so
+        # holds the ordinary combined gradient from total_loss.backward(), so
         # nothing is overwritten and behaviour matches standard MTP.
         if layer_combined:
             _apply_combined_gradients(model, selected_layers, layer_combined)
+
+        optimizer.step()
 
         loss_value = float(total_loss.detach().item())
         step_records.append(
@@ -330,12 +371,11 @@ def main() -> None:
     # Flush conflict log.
     checkpoint_path = Path(config["output"]["checkpoint"])
     conflict_log_path = checkpoint_path.parent / "persist_mtp_conflict_log.jsonl"
-    for record in conflict_log:
-        import json
-
+    if conflict_log:
         checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(conflict_log_path, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record) + "\n")
+        with open(conflict_log_path, "w", encoding="utf-8") as handle:
+            for record in conflict_log:
+                handle.write(json.dumps(record) + "\n")
 
     elapsed = time.perf_counter() - start
     _clear_primary_grad_capture(model, selected_layers)
@@ -383,6 +423,10 @@ def main() -> None:
         "parameters": count_parameters(model),
         "heads": k,
         "loss_weights": weights,
+        "aux_weight_mode": aux_weight_mode,
+        "aux_weight_mean": round(sum(aux_weight_history) / len(aux_weight_history), 4)
+        if aux_weight_history
+        else weights[1],
         "persist_mode": mode,
         "selected_layers": selected_layers,
         "window": window,

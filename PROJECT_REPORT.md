@@ -23,14 +23,14 @@ three-model comparison** on free ZeroGPU, an IEEE paper, and this report.
 
 | Requirement | Status | Where |
 |---|---|---|
-| Phase 2: Base NTP / Standard MTP / Improved MTP, matched splits/tokenizer/budget | ✅ | Conditions A / B / H (best recipe), `notebooks/PERSIST_MTP_Phase2.ipynb` |
+| Phase 2: Base NTP / Standard MTP / Improved MTP, matched splits/tokenizer/budget | ✅ | Conditions A / B / H (best recipe), `notebooks/Phase2_PERSIST_MTP_Experiments.ipynb` |
 | Val/test loss, PPL, top-1, train time, memory + method-specific metric | ✅ | `reports/Experimental_Results.md`, `results/`, projection-event counts |
 | ≥ 2 ablations | ✅ | C (immediate PCGrad), D, E, G, I — five ablations |
 | Multi-seed (≥3 seeds) | ✅ | Seeds 42/123/7 for A, B, D, E, G, H, I (19 jobs) + C at seed 42 |
 | Method-vs-compute discussion, limitations | ✅ | Paper §6, §7 of this report |
 | IEEE 4–6 page paper | ✅ | `reports/paper/MTP_Phase2_Paper.md` + `.pdf` |
 | Live demonstration of three-model comparison (4/20 discussion marks) | ✅ | Gradio Space `persist-mtp-demo` (ZeroGPU, free) + static results Space |
-| Bonus +5: **exactly ONE** inference-acceleration technique, fair benchmark | ✅ (submitted: **fast attention**) | `notebooks/BONUS_Fast_Attention.ipynb`; speculative decoding documented as the alternative attempt |
+| Bonus +5: **exactly ONE** inference-acceleration technique, fair benchmark | ✅ (submitted: **fast attention**) | `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb`; speculative decoding documented as the alternative attempt |
 | Notebook runs standalone on Colab/Kaggle | ✅ | Installs deps, downloads WikiText-2 + GPT-2 at runtime |
 
 ---
@@ -192,7 +192,7 @@ Same GPT-2 loaded twice (`attn_implementation="eager"` vs `"sdpa"`), **SHA-256 h
 identical weights**, same 15 prompts, budgets 32/128, greedy + KV cache, strict FP32
 (`allow_tf32=False`), CUDA-synchronised timing, median of 3 repeats, alternating run order.
 Kernel probe first: on the T4 (SM 7.5) FlashAttention is unavailable; the **memory-efficient fused
-kernel is available** (and used). `notebooks/BONUS_Fast_Attention.ipynb`.
+kernel is available** (and used). `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb`.
 
 **Main result (FP32, matched):**
 
@@ -277,8 +277,8 @@ auto-backed-up to HF after completion (that is also how the hung run's work was 
 
 | Artifact | Location |
 |---|---|
-| Phase 2 notebook (all 22 jobs, ablations, multi-seed, both bonus cells, Space creation) | `notebooks/PERSIST_MTP_Phase2.ipynb` |
-| Fast-attention bonus notebook (submitted bonus) | `notebooks/BONUS_Fast_Attention.ipynb` |
+| Phase 2 notebook (all 22 jobs, ablations, multi-seed, both bonus cells, Space creation) | `notebooks/Phase2_PERSIST_MTP_Experiments.ipynb` |
+| Fast-attention bonus notebook (submitted bonus) | `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb` |
 | IEEE paper (4–6 pp) | `reports/paper/MTP_Phase2_Paper.md` + `.pdf` |
 | This report | `PROJECT_REPORT.md` + `PROJECT_REPORT.pdf` |
 | Result tables / figures | `reports/Experimental_Results.md`, `results/`, `phase2_*summary.csv` |

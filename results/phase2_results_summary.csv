@@ -1,0 +1,9 @@
+condition,kind,seed,mode,aux_wt,aux_w_mean,val_loss,val_ppl,val_top1,test_loss,test_ppl,test_top1,train_time_s,peak_mem_GB,params,proj_events
+A_base_ntp,base,42,-,-,-,3.2016,24.57,0.4114,3.1857,24.19,0.4155,723.7,5.49,124439808,0
+B_standard_mtp,mtp,42,none,-,-,3.2547,25.91,0.4064,3.2389,25.51,0.4106,1791.4,6.85,125030400,0
+C_immediate_pcgrad,mtp,42,immediate,-,-,3.2553,25.93,0.4057,3.2395,25.52,0.41,1888.8,6.85,125030400,4601
+D_persist_mtp,mtp,42,persist,-,-,3.255,25.92,0.4056,3.2393,25.51,0.4101,1811.6,6.85,125030400,4596
+E_persist_all_layers,mtp,42,persist,-,-,3.2522,25.85,0.406,3.2362,25.44,0.4102,1930.6,8.07,125030400,7900
+G_mtp_balanced,mtp,42,none,balanced,0.3392,3.234,25.38,0.4084,3.2181,24.98,0.4123,1697.8,6.85,125030400,0
+H_persist_balanced,mtp,42,persist,balanced,0.3232,3.2328,25.35,0.4082,3.2169,24.95,0.4123,1690.4,6.85,125030400,4497
+I_sign_mask,mtp,42,signmask,fixed,0.5,3.2723,26.37,0.4033,3.2569,25.97,0.4074,1671.6,6.85,125030400,4740

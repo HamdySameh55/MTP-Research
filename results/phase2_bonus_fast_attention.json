@@ -1,0 +1,253 @@
+{
+  "declared_bonus_technique": "fast_attention_sdpa_vs_eager",
+  "target_model": "gpt2",
+  "attn_implementations": [
+    "eager",
+    "sdpa"
+  ],
+  "weights_sha256": "dba84d2c855de566de82c528dfbb95cca860ca1e9fe345cfc0abbb53fb7460af",
+  "weights_identical": true,
+  "device": {
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "flash_fp16": false,
+    "flash_bf16": false,
+    "efficient_fp16": true,
+    "efficient_fp32": true,
+    "math_fp32": true,
+    "cudnn": false
+  },
+  "protocol": {
+    "n_prompts": 15,
+    "prompts": [
+      "The quick brown fox jumps over the lazy dog",
+      "Once upon a time in a faraway kingdom, there lived a",
+      "In the beginning God created the heaven and the earth.",
+      "To be or not to be, that is the question",
+      "The capital of France is",
+      "Machine learning models learn patterns from large amounts of",
+      "The industrial revolution began in Britain in the late",
+      "Water boils at a temperature of one hundred degrees",
+      "The library was quiet except for the sound of",
+      "In the year 1969, humans first walked on the",
+      "A balanced diet includes fruits, vegetables, whole grains, and",
+      "The train arrived at the station just as the",
+      "Modern computers store information in binary digits called",
+      "The Amazon rainforest is home to millions of species of",
+      "When the sun rises over the mountains, the valley"
+    ],
+    "token_budgets": [
+      32,
+      128
+    ],
+    "primary_token_budget": 128,
+    "repeats": 3,
+    "decoding": "greedy, use_cache=True, FP32 (allow_tf32=False), median of repeats",
+    "alternating_run_order": true
+  },
+  "quality": {
+    "wikitext2_val_ppl": {
+      "eager": 28.7703,
+      "sdpa": 28.7703
+    },
+    "ppl_delta_sdpa_minus_eager": 0.0,
+    "logits_max_abs_diff": 6.866455078125e-05,
+    "logits_mean_abs_diff": 1.2402559150359593e-05,
+    "agreement_at_32": {
+      "exact_prompt_match": 1.0,
+      "token_agreement": 1.0
+    }
+  },
+  "main_fp32": {
+    "32": {
+      "eager": {
+        "total_time_s": 5.6862,
+        "avg_latency_s": 0.3791,
+        "throughput_tok_s": 84.41,
+        "peak_mem_GB": 1.771,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "sdpa": {
+        "total_time_s": 4.7943,
+        "avg_latency_s": 0.3196,
+        "throughput_tok_s": 100.12,
+        "peak_mem_GB": 1.771,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "speedup_eager_over_sdpa": 1.186,
+      "throughput_ratio_sdpa_over_eager": 1.186,
+      "quality_agreement": {
+        "exact_prompt_match": 1.0,
+        "token_agreement": 1.0
+      },
+      "run_order": [
+        "eager",
+        "sdpa"
+      ]
+    },
+    "128": {
+      "eager": {
+        "total_time_s": 22.6511,
+        "avg_latency_s": 1.5101,
+        "throughput_tok_s": 84.76,
+        "peak_mem_GB": 1.778,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "sdpa": {
+        "total_time_s": 19.3738,
+        "avg_latency_s": 1.2916,
+        "throughput_tok_s": 99.1,
+        "peak_mem_GB": 1.778,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "speedup_eager_over_sdpa": 1.169,
+      "throughput_ratio_sdpa_over_eager": 1.169,
+      "quality_agreement": {
+        "exact_prompt_match": 1.0,
+        "token_agreement": 1.0
+      },
+      "run_order": [
+        "sdpa",
+        "eager"
+      ]
+    }
+  },
+  "context_sweep": {
+    "128": {
+      "eager": {
+        "total_time_s": 3.8143,
+        "avg_latency_s": 0.7629,
+        "throughput_tok_s": 83.9,
+        "peak_mem_GB": 1.786,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "sdpa": {
+        "total_time_s": 3.2056,
+        "avg_latency_s": 0.6411,
+        "throughput_tok_s": 99.83,
+        "peak_mem_GB": 1.785,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "speedup_eager_over_sdpa": 1.19,
+      "agreement": {
+        "exact_prompt_match": 1.0,
+        "token_agreement": 1.0
+      }
+    },
+    "512": {
+      "eager": {
+        "total_time_s": 3.9776,
+        "avg_latency_s": 0.7955,
+        "throughput_tok_s": 80.45,
+        "peak_mem_GB": 1.863,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "sdpa": {
+        "total_time_s": 3.2479,
+        "avg_latency_s": 0.6496,
+        "throughput_tok_s": 98.53,
+        "peak_mem_GB": 1.85,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "speedup_eager_over_sdpa": 1.225,
+      "agreement": {
+        "exact_prompt_match": 1.0,
+        "token_agreement": 1.0
+      }
+    },
+    "960": {
+      "eager": {
+        "total_time_s": 4.1071,
+        "avg_latency_s": 0.8214,
+        "throughput_tok_s": 77.91,
+        "peak_mem_GB": 1.953,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "sdpa": {
+        "total_time_s": 3.403,
+        "avg_latency_s": 0.6806,
+        "throughput_tok_s": 94.03,
+        "peak_mem_GB": 1.905,
+        "total_gen_tokens": 320,
+        "n_prompts": 5,
+        "repeats": 1
+      },
+      "speedup_eager_over_sdpa": 1.207,
+      "agreement": {
+        "exact_prompt_match": 1.0,
+        "token_agreement": 1.0
+      }
+    }
+  },
+  "fp16_matched": {
+    "32": {
+      "eager": {
+        "total_time_s": 5.8489,
+        "avg_latency_s": 0.3899,
+        "throughput_tok_s": 82.07,
+        "peak_mem_GB": 1.29,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "sdpa": {
+        "total_time_s": 4.8781,
+        "avg_latency_s": 0.3252,
+        "throughput_tok_s": 98.4,
+        "peak_mem_GB": 1.29,
+        "total_gen_tokens": 480,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "speedup_eager_over_sdpa": 1.199,
+      "agreement": {
+        "exact_prompt_match": 0.8667,
+        "token_agreement": 0.9521
+      }
+    },
+    "128": {
+      "eager": {
+        "total_time_s": 22.9277,
+        "avg_latency_s": 1.5285,
+        "throughput_tok_s": 83.74,
+        "peak_mem_GB": 1.294,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "sdpa": {
+        "total_time_s": 19.6338,
+        "avg_latency_s": 1.3089,
+        "throughput_tok_s": 97.79,
+        "peak_mem_GB": 1.294,
+        "total_gen_tokens": 1920,
+        "n_prompts": 15,
+        "repeats": 3
+      },
+      "speedup_eager_over_sdpa": 1.168,
+      "agreement": {
+        "exact_prompt_match": 0.8,
+        "token_agreement": 0.8604
+      }
+    }
+  }
+}

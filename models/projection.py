@@ -49,16 +49,36 @@ def project_auxiliary_gradient(
     return g_auxiliary - coefficient * g_primary
 
 
+def sign_mask_auxiliary_gradient(
+    g_primary: torch.Tensor,
+    g_auxiliary: torch.Tensor,
+) -> torch.Tensor:
+    """Zero auxiliary-gradient entries that oppose ``g_primary`` in sign space.
+
+    Keeps auxiliary components only where they push the shared parameter in the
+    same direction as the primary gradient, preventing sign flips in Adam-style
+    coordinate updates (condition I ablation).
+    """
+
+    g_p = g_primary.detach()
+    g_a = g_auxiliary.detach()
+    same_sign = (g_p >= 0) == (g_a >= 0)
+    return g_auxiliary * same_sign.to(g_auxiliary.dtype)
+
+
 def combine_gradients(
     g_primary: torch.Tensor,
     g_auxiliary: torch.Tensor,
     *,
     auxiliary_weight: float = 0.5,
     project: bool = False,
+    sign_mask: bool = False,
 ) -> torch.Tensor:
-    """Return ``g_primary + lambda * g_auxiliary``, optionally projecting first."""
+    """Return ``g_primary + lambda * g_auxiliary``, optionally projecting or sign-masking first."""
 
-    if project:
+    if sign_mask:
+        g_auxiliary = sign_mask_auxiliary_gradient(g_primary, g_auxiliary)
+    elif project:
         g_auxiliary = project_auxiliary_gradient(g_primary, g_auxiliary)
     return g_primary + auxiliary_weight * g_auxiliary
 
@@ -87,6 +107,8 @@ class PersistentProjection:
     def __call__(
         self,
         layer_gradients: dict[int, tuple[torch.Tensor, torch.Tensor]],
+        *,
+        auxiliary_weight: float | None = None,
     ) -> dict[int, torch.Tensor]:
         """Return combined gradients ``g_p + lambda * g_a`` per layer.
 
@@ -96,6 +118,7 @@ class PersistentProjection:
         keeps the ordinary combined gradient.
         """
 
+        weight = self.auxiliary_weight if auxiliary_weight is None else float(auxiliary_weight)
         conflicted = self.monitor.update(layer_gradients)
         combined: dict[int, torch.Tensor] = {}
 
@@ -107,6 +130,6 @@ class PersistentProjection:
             if conflicted.get(layer, False) and dot < 0:
                 g_a = project_auxiliary_gradient(g_p, g_a)
                 self.projection_events[layer] += 1
-            combined[layer] = g_p + self.auxiliary_weight * g_a
+            combined[layer] = g_p + weight * g_a
 
         return combined

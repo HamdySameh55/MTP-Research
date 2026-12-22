@@ -159,9 +159,10 @@ overwritten with the (possibly projected) combined values.
 Conditions A–E were fixed by the Phase 2 proposal; G/H/I were added after the first full run
 showed PERSIST (D) $\approx$ standard MTP (B), replacing the originally planned monitor-only,
 sensitivity-grid, and symmetric-projection follow-ups. The norm-balanced scheme rescales the
-auxiliary loss by the relative per-step loss magnitudes (mean effective weight $\approx 0.34$
-instead of the fixed $0.5$); sign masking zeroes auxiliary-gradient components that oppose the
-primary gradient in Adam-preconditioned space.
+auxiliary gradient weight per step by the ratio of global gradient $L_2$ norms,
+$\lambda_t = \operatorname{clip}(\lVert g_p \rVert_2 / (\lVert g_a \rVert_2 + \varepsilon),\, 0.05,\, 2.0)$
+(mean effective weight $\approx 0.34$ instead of the fixed $0.5$); sign masking zeroes
+auxiliary-gradient components that oppose the primary gradient in coordinate sign space.
 
 ### 3.4 Bonus: inference-acceleration comparison (two attempts; fast attention submitted)
 
@@ -183,8 +184,7 @@ fair-baseline sanity check, not as a second technique.
 SM 8.0+; on the study's T4, SM 7.5, the memory-efficient fused kernel is used). Quality is measured
 three ways: WikiText-2 validation perplexity parity, max $|\Delta\text{logits}|$, and generated-token
 agreement; a context-length sweep (128/512/960 tokens) probes the $O(L^2)$ regime, and a matched
-FP16 comparison (both sides) documents the precision trade-off. Implementation:
-`notebooks/BONUS_Fast_Attention.ipynb`.
+FP16 comparison (both sides) documents the precision trade-off. Implementation: `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb`.
 
 ## 4. Experimental Setup
 
@@ -283,18 +283,24 @@ removes conflict.
 **Attempt 1 — speculative decoding (negative result).** 15 prompts × {32, 128} new tokens, greedy,
 KV cache on, `gpt2` target vs.\ `distilgpt2` draft, T4:
 
+![Phase 2 multi-condition comparison](../figures/phase2_comparison.png)
+*Fig. 1. Validation/test perplexity and training cost across Phase 2 conditions (seed 42 and multi-seed summary).*
+
+![Per-layer gradient conflict diagnostics](../figures/phase2_conflict_diagnostics.png)
+*Fig. 2. Per-layer cosine similarity and conflict rates between primary (+1) and auxiliary (+2) gradients across conditions.*
+
+**Table 5. Bonus Attempt 1 — Speculative decoding (`gpt2` target + `distilgpt2` draft, T4, 15 prompts).**
+
 | Budget | Baseline (cached) | Speculative | Speedup | Exact match |
 |---|---|---|---|---|
-| 32 tok | 0.290 s · 110.5 tok/s · 0.51 GB | 0.492 s · 65.0 tok/s · 0.87 GB | **0.589×** | 15/15 |
-| 128 tok | 1.122 s · 114.1 tok/s · 0.52 GB | 1.569 s · 81.6 tok/s · 0.88 GB | **0.715×** | 15/15 |
+| 32 tok | 0.320 s · 100.1 tok/s · 0.51 GB | 0.550 s · 58.2 tok/s · 0.87 GB | **0.581×** | 15/15 |
+| 128 tok | 1.249 s · 102.5 tok/s · 0.52 GB | 1.745 s · 73.4 tok/s · 0.88 GB | **0.716×** | 15/15 |
 
 Lossless but **slower**: at batch 1, short prompts, and a 124M target, the draft forward pass and
-assisted-generation bookkeeping exceed the accepted-prefix savings. (KV-cache control: 0.97×/1.04×,
+assisted-generation bookkeeping exceed the accepted-prefix savings. (KV-cache control: 0.954×/0.974×,
 confirming the cached baseline.)
 
-**Attempt 2 — fast attention (submitted).** Identical hash-verified weights, eager vs.\ SDPA,
-strict FP32, median of 3, alternating run order; probe confirms FlashAttention unavailable
-(SM 7.5) and the memory-efficient fused kernel available:
+**Table 6. Bonus Attempt 2 (Submitted) — Fast attention (SDPA vs. eager, hash-identical FP32 weights, T4).**
 
 | Budget | Eager | SDPA | Speedup | Throughput | Peak mem | Token agr. |
 |---|---|---|---|---|---|---|
@@ -398,23 +404,25 @@ Exact Attention with IO-Awareness. NeurIPS 2022.
 
 ## Reproducibility
 
-- Notebooks: `notebooks/PERSIST_MTP_Phase2.ipynb` (all 22 training jobs, ablations, multi-seed,
-  speculative-decoding bonus cell, HF Space creation) and `notebooks/BONUS_Fast_Attention.ipynb`
-  (the submitted fast-attention bonus). Both Colab/Kaggle ready: they install dependencies and
-  download WikiText-2 + GPT-2 at runtime.
+- Notebooks: `notebooks/Phase2_PERSIST_MTP_Experiments.ipynb` (all 22 training jobs, ablations,
+  multi-seed, speculative-decoding bonus cell, HF Space creation) and
+  `notebooks/Bonus_Fast_Attention_SDPA_Benchmark.ipynb` (the submitted fast-attention bonus). Both
+  Colab/Kaggle ready: they install dependencies and download WikiText-2 + GPT-2 at runtime.
 - Implementation: `training/persist_mtp.py`, `models/gradient_monitor.py`, `models/projection.py`.
-- Configs: `configs/persist_mtp.yaml` (D), plus `_immediate`, `_all_layers` (C, E); G/H/I are
-  specified by `model.aux_weight_mode` / `persist_mode` in the notebook's job table.
+- Configs: `configs/persist_mtp.yaml` (D), `_immediate` (C), `_all_layers` (E), `mtp_balanced_G.yaml`
+  (G), `persist_mtp_balanced_H.yaml` (H), `mtp_sign_mask_I.yaml` (I).
 - Tests: `tests/test_projection.py`, `tests/test_monitor.py` (hand-computed, CPU, no downloads).
-- Results: `phase2_results_summary.csv`, `phase2_multiseed_summary.csv`,
-  `phase2_conflict_diagnostics.csv`, `phase2_bonus_inference.json` (speculative),
-  `phase2_bonus_fast_attention.json` (fast attention), `phase2_comparison.png`.
+- Results & figures: `results/phase2_results_summary.csv`, `results/phase2_multiseed_summary.csv`,
+  `results/phase2_conflict_diagnostics.csv`, `results/phase2_bonus_inference.json`,
+  `results/phase2_bonus_fast_attention.json`, `reports/figures/phase2_comparison.png`,
+  `reports/figures/phase2_conflict_diagnostics.png`.
 - Backups: every job's result JSON, checkpoint, and log is uploaded to
   `AdhamAshraf/persist-mtp-checkpoints` under `v2/` immediately on completion; a rerun resumes by
   skipping completed jobs.
-- Live demo: `AdhamAshraf/persist-mtp-demo` (Gradio, free ZeroGPU) and
-  `AdhamAshraf/persist-mtp-results` (static results page).
+- Live demo: `AdhamAshraf/persist-mtp-demo` (Gradio, free ZeroGPU — 3-model comparison + Fast Attention tab)
+  and `AdhamAshraf/persist-mtp-results` (static results page).
 
-Run (Colab/Kaggle GPU): execute all cells of `PERSIST_MTP_Phase2.ipynb` (single seed by default;
-`SEEDS = [42, 123, 7]` for the full multi-seed study) and of `BONUS_Fast_Attention.ipynb` for the
-bonus benchmark. Each run takes ~5–8 min (bonus) to a few hours (full 22-job study on 2× T4).
+Run (Colab/Kaggle GPU): execute all cells of `Phase2_PERSIST_MTP_Experiments.ipynb` (single seed by
+default; `SEEDS = [42, 123, 7]` for the full multi-seed study) and of
+`Bonus_Fast_Attention_SDPA_Benchmark.ipynb` for the bonus benchmark. Each run takes ~5–8 min (bonus)
+to a few hours (full 22-job study on 2× T4).
